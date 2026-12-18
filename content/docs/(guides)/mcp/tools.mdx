@@ -21,7 +21,7 @@ Once you [connect an AI app](/mcp/connect), you ask in plain language and the ap
 
 ## Access
 
-Tools that only read work with **View only** access. Tools that create, change or delete need **View and change** access, and the **Owner** or **Manager** role in the project. A Viewer can't change anything, whatever access the app has. See [Team members & roles](/team/team-members).
+Tools that only read work with **View only** access. Tools that create, change or delete need **View and change** access, and the **Owner** or **Manager** role in the project. With View only, the app doesn't see these tools at all. A Viewer can't change anything, whatever access the app has. See [Team members & roles](/team/team-members).
 
 The app can't change project settings, team members or billing.
 
@@ -48,15 +48,17 @@ Your AI app shows these names when it uses a tool.
 | `get_link` | One link: the URL to share, the deep link, fallback URLs, social preview and campaign settings, and its clicks of all time. | View only |
 | `get_link_qr` | A QR code for a link, as a PNG image. Pro projects only. | View only |
 | `diagnose_link` | Finds out why a link doesn't open the app. See [Diagnose a link](#diagnose-a-link). | View only |
-| `create_link` | Creates a link and returns the URL to share. | View and change |
+| `create_link` | Creates a link and returns the URL to share. A Basic project holds up to [100 links](/start/plans#basic-plan-limits). | View and change |
 | `update_link` | Changes a link. Changing the path changes the URL to share, so the old URL stops working. | View and change |
-| `delete_link` | Deletes a link. Its URL stops working. | View and change |
+| `delete_link` | Deletes a link. Its URL stops working, and its analytics are no longer listed by link. | View and change |
+
+On Pro projects, `create_link` can also give the link a short path, and both tools can set the install referrer and the App Store campaign tokens.
 
 ### iOS and Android apps
 
 | Tool | What it does | Access |
 |:--|:--|:--|
-| `list_apps` | The project's apps: bundle ID, team ID and App Store ID on iOS, package name and signing certificate fingerprints on Android, and custom URL schemes. | View only |
+| `list_apps` | The project's apps: bundle ID, team ID and App Store ID on iOS, package name and SHA-256 signing certificate fingerprints on Android, and custom URL schemes. | View only |
 | `create_ios_app`, `update_ios_app`, `delete_ios_app` | Add, change or remove an iOS app. | View and change |
 | `create_android_app`, `update_android_app`, `delete_android_app` | Add, change or remove an Android app. | View and change |
 
@@ -95,6 +97,6 @@ Ask your AI app why a link doesn't open your app, shows no store button or retur
 - what iOS, Android and desktop visitors get: the app, the store, a fallback URL or the preview page, and whether deferred deep linking can work;
 - the project's apps, store buttons and custom domain;
 - the copy of your Apple association file that Apple serves to iPhones, and what Google reads from your Android association file;
-- what your apps must declare for links to open them: Associated Domains on iOS, and the intent filter and signing certificate fingerprints on Android.
+- what your apps must declare for links to open them: Associated Domains on iOS, and the intent filter and SHA-256 signing certificate fingerprints on Android.
 
 Without a link, it checks the project's setup only. It changes nothing. Because it asks Apple and Google, it takes a few seconds.

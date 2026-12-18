@@ -132,9 +132,13 @@ Click **MCP** in the Console menu to open the [MCP page](https://dynalinks.app/c
 
 ## Limits
 
-Each project allows **10 calls a minute on Basic** and **60 calls a minute on Pro**. The limit is shared by every app and team member using the project. Over the limit, a call fails with a message like "This project allows 10 calls a minute. Wait a minute and try again.", and the app can try again a minute later.
+Each project allows **10 calls a minute on Basic** and **60 calls a minute on Pro**. The limit is shared by every app and team member using the project. Over the limit, a call fails with a message like "This project allows 10 calls a minute. Wait a minute and try again. Pro projects allow 60.", and the app can try again a minute later.
 
-Previews and saves of [page templates](/advanced/page-templates) are also limited to 60 a minute for each user, across all projects.
+Each user can also send **120 requests a minute** to the MCP server, across all their projects and apps. Over that, the app gets "Too many requests. Slow down and retry in a minute."
+
+Previews, saves and publishes of [page templates](/advanced/page-templates) are also limited to 60 a minute for each user, across all projects.
+
+AI apps can't get around the [Basic plan limits](/start/plans#basic-plan-limits): a link an app creates counts toward the 100 links a Basic project can hold.
 
 Some tools depend on the project's plan: see [What AI apps can do](/mcp/tools).
 
@@ -149,3 +153,5 @@ Some tools depend on the project's plan: see [What AI apps can do](/mcp/tools).
 **The app can't make changes.** Either the app has View only access, or you are a Viewer in that project. Disconnect and connect again with **View and change**, or ask the project's Owner to make you a Manager.
 
 **"This project allows 10 calls a minute."** The project reached its [limit](#limits). Wait a minute and try again.
+
+**"Too many requests."** You sent more than 120 requests in a minute, across all your projects and apps. Wait a minute and try again.
