@@ -195,10 +195,7 @@ test("every group explains who can call it", () => {
   const notes = {
     "api-keys": "Requires a master API key.",
     projects: "Requires a master API key.",
-    // The production spec still says "page-template access" until the
-    // backend change saying "Requires a Pro plan" is deployed; accept both
-    // until then, and drop the old wording afterwards.
-    "page-templates": /Requires (a Pro plan|page-template access)/,
+    "page-templates": "Requires a Pro plan.",
   };
   for (const [group, note] of Object.entries(notes)) {
     for (const page of REFERENCE_PAGES[group]) {
@@ -213,10 +210,10 @@ test("every group explains who can call it", () => {
       );
     }
   }
+  // Page templates are no longer experimental (dynalinks-backend 00d433f8).
   for (const [group, page] of [
     ["api-keys", "list-api-keys"],
     ["projects", "create-project"],
-    ["page-templates", "update-page-template"],
   ]) {
     const shown = callouts(readOut(outFileFor(`/reference/${group}/${page}`)));
     assert.ok(

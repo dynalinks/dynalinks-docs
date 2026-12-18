@@ -57,6 +57,7 @@ A click is recorded each time one of your links is opened:
 
 - **In a browser.** Someone opens the link and Dynalinks serves the link page (or redirects them from it). These clicks appear as **Web** in the **Platform Breakdown**, whatever device the visitor uses.
 - **In your app.** Your app receives the link directly (through Universal Links or App Links) and passes it to the Dynalinks SDK. These clicks appear as **iOS** or **Android**.
+- **On the first launch after an Android install.** When someone installs your Android app from a link and the app checks for a [deferred deep link](/deferred/deferred-android) on first launch, that link counts as an **Android** click as well as an installation. The same visitor already has a **Web** click from opening the link before installing. On iOS, the first launch after an install counts as an installation only.
 
 Some things are not counted:
 
@@ -64,7 +65,7 @@ Some things are not counted:
 - Opens of [unnamed links](/api/unnamed-links) are not counted. Only links saved in your project are tracked.
 - A URL that does not match any link in your project is not counted.
 
-The country of a click is based on the visitor's IP address. When it cannot be determined, the click is grouped under **Unknown**.
+The country of a click is based on the visitor's IP address. When it cannot be determined, the click is grouped under **Unknown**. Only IPv4 addresses are located, so visitors with an IPv6 address, common on mobile data, are always grouped under **Unknown**.
 
 <Callout title="Note">
 To track opens that happen inside your app, integrate the Dynalinks SDK. Without it, the **Platform Breakdown** only shows **Web** clicks. See the SDK guides for [iOS](/ios/sdk), [Android](/android/sdk), [Flutter](/flutter/sdk) and [React Native](/react-native/sdk).

@@ -130,3 +130,44 @@ test("page templates are not described as coming soon", () => {
     );
   }
 });
+
+const MCP_GUIDES = ["/mcp/connect", "/mcp/tools"];
+
+// The MCP server is not live yet. When it launches, remove the notices and turn
+// this into a "not described as coming soon" check, as 4ea16fa did for page
+// templates.
+test("the MCP guides say the server is coming soon", () => {
+  for (const url of MCP_GUIDES) {
+    const file = outFileFor(url);
+    assert.ok(file, `no page for ${url}`);
+    const html = readOut(file);
+    assert.ok(html.includes("Coming soon"), `${url} has no Coming soon badge`);
+    assert.ok(
+      html.includes("not available yet"),
+      `${url} does not say the MCP server is not available yet`,
+    );
+  }
+});
+
+test("the MCP guides are in the sidebar", () => {
+  const file = outFileFor(MCP_GUIDES[0]);
+  assert.ok(file, `no page for ${MCP_GUIDES[0]}`);
+  const html = readOut(file);
+  for (const url of MCP_GUIDES) {
+    assert.ok(
+      html.includes(`href="${BASE_PATH}${url}"`),
+      `${url} is not in the sidebar`,
+    );
+  }
+});
+
+test("the MCP connect guide gives the server URL and the Console page", () => {
+  const file = outFileFor("/mcp/connect");
+  assert.ok(file, "no page for /mcp/connect");
+  const html = readOut(file);
+  assert.ok(html.includes("https://mcp.dynalinks.app"), "no server URL");
+  assert.ok(
+    html.includes('href="https://dynalinks.app/console/mcp"'),
+    "no link to the MCP page in the Console",
+  );
+});

@@ -1,0 +1,107 @@
+---
+title: "What AI apps can do"
+---
+
+<ComingSoon />
+
+<Callout>
+**Coming soon**  
+The Dynalinks MCP server is not available yet. This page describes how it will work once it is released.
+</Callout>
+
+Once you [connect an AI app](/mcp/connect), you ask in plain language and the app picks the tools it needs. It can only use the projects you picked when you connected it.
+
+## Things you can ask
+
+- "Which links in my Shop project got the most clicks last week?"
+- "Where do my app installs come from this month, by country?"
+- "Create a summer-sale link in Shop that opens the sale screen, and give me its QR code."
+- "Show me how my preview page looks on Android with a bigger headline."
+- "Why doesn't `https://yourproject.dynalinks.app/summer-sale` open my app on iPhone?"
+
+## Access
+
+Tools that only read work with **View only** access. Tools that create, change or delete need **View and change** access, and the **Owner** or **Manager** role in the project. With View only, the app doesn't see these tools at all. A Viewer can't change anything, whatever access the app has. See [Team members & roles](/team/team-members).
+
+The app can't change project settings, team members or billing.
+
+Deleting a link or an app can't be undone. Check what the app is about to do before you let it make a change.
+
+---
+
+## Tools
+
+Your AI app shows these names when it uses a tool.
+
+### Projects
+
+| Tool | What it does | Access |
+|:--|:--|:--|
+| `list_projects` | Lists the projects the app may use. | View only |
+| `get_project` | A project's name, subdomain, custom domain and number of links. | View only |
+
+### Links
+
+| Tool | What it does | Access |
+|:--|:--|:--|
+| `list_links` | Lists a project's links, newest first, with the URL to share, the deep link it opens and its clicks of all time. Searches by name, path or short path. | View only |
+| `get_link` | One link: the URL to share, the deep link, fallback URLs, social preview and campaign settings, and its clicks of all time. | View only |
+| `get_link_qr` | A QR code for a link, as a PNG image. Pro projects only. | View only |
+| `diagnose_link` | Finds out why a link doesn't open the app. See [Diagnose a link](#diagnose-a-link). | View only |
+| `create_link` | Creates a link and returns the URL to share. A Basic project holds up to [100 links](/start/plans#basic-plan-limits). | View and change |
+| `update_link` | Changes a link. Changing the path changes the URL to share, so the old URL stops working. | View and change |
+| `delete_link` | Deletes a link. Its URL stops working, and its analytics are no longer listed by link. | View and change |
+
+On Pro projects, `create_link` can also give the link a short path, and both tools can set the install referrer and the App Store campaign tokens.
+
+### iOS and Android apps
+
+| Tool | What it does | Access |
+|:--|:--|:--|
+| `list_apps` | The project's apps: bundle ID, team ID and App Store ID on iOS, package name and SHA-256 signing certificate fingerprints on Android, and custom URL schemes. | View only |
+| `create_ios_app`, `update_ios_app`, `delete_ios_app` | Add, change or remove an iOS app. | View and change |
+| `create_android_app`, `update_android_app`, `delete_android_app` | Add, change or remove an Android app. | View and change |
+
+Removing an app keeps its links, but they no longer open an app on that platform.
+
+An Android app needs the **SHA-256** fingerprint of its signing certificate: 32 pairs of hex digits separated by colons. The tools refuse the 20-pair SHA-1 fingerprint that Play Console and `keytool` show next to it, because Android never matches it. With Play App Signing, give the app signing key's fingerprint from Play Console. See [Android setup](/android/setup).
+
+### Page templates
+
+Pro projects only, for Owners and Managers. See [Page templates](/advanced/page-templates).
+
+| Tool | What it does | Access |
+|:--|:--|:--|
+| `get_page_template` | The draft's body and CSS, the live version and the saved versions. | View only |
+| `get_page_template_version` | The body and CSS of a published version. | View only |
+| `preview_page_template` | Renders the page without saving anything, and reports errors with line numbers. | View only |
+| `update_page_template_draft` | Saves the draft. The live page stays as it is until you publish. | View and change |
+| `publish_page_template` | Makes the draft live. The last 20 publishes are kept as versions. | View and change |
+| `unpublish_page_template` | Stops showing your page. The draft and the versions are kept. | View and change |
+| `restore_page_template_version` | Copies a published version into the draft. | View and change |
+
+### Analytics
+
+| Tool | What it does | Access |
+|:--|:--|:--|
+| `get_click_analytics` | Clicks over a period: the total, clicks over time, by platform, the top countries and the top links. For a project or one link. | View only |
+| `get_install_analytics` | App installs that came from your links ([deferred deep linking](/deferred/deferred-ios)), with the same breakdowns. | View only |
+
+The period can be 24 hours, 7 days, 30 days, 90 days, 1 year or all (2 years). Basic projects get the last 24 hours, whatever is asked.
+
+Platforms and countries count as in the Console. The platform is how a click arrived, not the visitor's device: **Web** is a visit to the link page from any device, phones included, and **iOS** and **Android** are links your app opened and reported through the Dynalinks SDK. See [What counts as a click](/analytics/analytics#what-counts-as-a-click).
+
+---
+
+## Diagnose a link
+
+Ask your AI app why a link doesn't open your app, shows no store button or returns a 404, and give it the link as you shared it. It uses `diagnose_link`, which checks:
+
+- whether the link is found, the way a click finds it;
+- what iOS, Android and desktop visitors get: the app, the store, a fallback URL or the preview page, and whether deferred deep linking can work;
+- the project's apps, store buttons and custom domain;
+- whether each Android app lists a SHA-256 fingerprint, the only kind Android checks;
+- the copy of your Apple association file that Apple serves to iPhones, and what Google reads from your Android association file;
+- what your apps must declare for links to open them: Associated Domains on iOS, and the intent filter and SHA-256 signing certificate fingerprints on Android.
+
+Without a link, it checks the project's setup only. It changes nothing. Because it asks Apple and Google, it takes a few seconds.
