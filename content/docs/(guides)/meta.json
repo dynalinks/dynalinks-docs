@@ -12,6 +12,7 @@
     "integrations",
     "deferred",
     "api",
+    "mcp",
     "fallbacks",
     "links",
     "analytics",
