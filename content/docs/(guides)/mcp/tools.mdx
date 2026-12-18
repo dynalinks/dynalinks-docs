@@ -64,6 +64,8 @@ On Pro projects, `create_link` can also give the link a short path, and both too
 
 Removing an app keeps its links, but they no longer open an app on that platform.
 
+An Android app needs the **SHA-256** fingerprint of its signing certificate: 32 pairs of hex digits separated by colons. The tools refuse the 20-pair SHA-1 fingerprint that Play Console and `keytool` show next to it, because Android never matches it. With Play App Signing, give the app signing key's fingerprint from Play Console. See [Android setup](/android/setup).
+
 ### Page templates
 
 Pro projects only, for Owners and Managers. See [Page templates](/advanced/page-templates).
@@ -87,6 +89,8 @@ Pro projects only, for Owners and Managers. See [Page templates](/advanced/page-
 
 The period can be 24 hours, 7 days, 30 days, 90 days, 1 year or all (2 years). Basic projects get the last 24 hours, whatever is asked.
 
+Platforms and countries count as in the Console. The platform is how a click arrived, not the visitor's device: **Web** is a visit to the link page from any device, phones included, and **iOS** and **Android** are links your app opened and reported through the Dynalinks SDK. See [What counts as a click](/analytics/analytics#what-counts-as-a-click).
+
 ---
 
 ## Diagnose a link
@@ -96,6 +100,7 @@ Ask your AI app why a link doesn't open your app, shows no store button or retur
 - whether the link is found, the way a click finds it;
 - what iOS, Android and desktop visitors get: the app, the store, a fallback URL or the preview page, and whether deferred deep linking can work;
 - the project's apps, store buttons and custom domain;
+- whether each Android app lists a SHA-256 fingerprint, the only kind Android checks;
 - the copy of your Apple association file that Apple serves to iPhones, and what Google reads from your Android association file;
 - what your apps must declare for links to open them: Associated Domains on iOS, and the intent filter and SHA-256 signing certificate fingerprints on Android.
 
