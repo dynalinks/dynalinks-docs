@@ -57,6 +57,7 @@ A click is recorded each time one of your links is opened:
 
 - **In a browser.** Someone opens the link and Dynalinks serves the link page (or redirects them from it). These clicks appear as **Web** in the **Platform Breakdown**, whatever device the visitor uses.
 - **In your app.** Your app receives the link directly (through Universal Links or App Links) and passes it to the Dynalinks SDK. These clicks appear as **iOS** or **Android**.
+- **On the first launch after an Android install.** When someone installs your Android app from a link and the app checks for a [deferred deep link](/deferred/deferred-android) on first launch, that link counts as an **Android** click as well as an installation. The same visitor already has a **Web** click from opening the link before installing. On iOS, the first launch after an install counts as an installation only.
 
 Some things are not counted:
 
