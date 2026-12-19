@@ -133,18 +133,15 @@ test("page templates are not described as coming soon", () => {
 
 const MCP_GUIDES = ["/mcp/connect", "/mcp/tools"];
 
-// The MCP server is not live yet. When it launches, remove the notices and turn
-// this into a "not described as coming soon" check, as 4ea16fa did for page
-// templates.
-test("the MCP guides say the server is coming soon", () => {
-  for (const url of MCP_GUIDES) {
+test("the MCP server is not described as coming soon", () => {
+  for (const url of [...MCP_GUIDES, "/", "/start/plans"]) {
     const file = outFileFor(url);
     assert.ok(file, `no page for ${url}`);
     const html = readOut(file);
-    assert.ok(html.includes("Coming soon"), `${url} has no Coming soon badge`);
+    assert.ok(!/coming soon/i.test(html), `${url} still says "coming soon"`);
     assert.ok(
-      html.includes("not available yet"),
-      `${url} does not say the MCP server is not available yet`,
+      !html.includes("not available yet"),
+      `${url} still says the MCP server is not available yet`,
     );
   }
 });
