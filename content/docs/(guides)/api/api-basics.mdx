@@ -175,6 +175,8 @@ Fields you can filter links by:
 | `ios_app_bundle_id` | The bundle ID of the link's iOS app. |
 | `android_app_package_name` | The package name of the link's Android app. |
 
+`cont`, `start`, and `end` only work on text fields. Using them on numeric or date fields such as `clicks` or `created_at` is ignored, the same as an unknown field.
+
 The fields available for iOS and Android apps are listed in [iOS and Android apps API](/api/apps-api#listing-apps).
 
 To sort, pass `q[s]` with a field name and `asc` or `desc`:
@@ -188,7 +190,7 @@ curl --get https://dynalinks.app/api/v1/links \
 ```
 
 <Callout type="warn" title="Warning">
-Filters on fields that are not in the list above are ignored, not rejected. A typo in a field name returns the unfiltered list, so double-check filter names when a query returns more than you expect.
+Filters on fields that are not in the list above, or text conditions (`cont`, `start`, `end`) on non-text fields, are ignored, not rejected. A typo in a field name returns the unfiltered list, so double-check filter names when a query returns more than you expect.
 </Callout>
 
 You do not need to filter by path before creating a link. Use the [upsert endpoint](/api/checking-if-link-exists) to create or update a link in one request.
