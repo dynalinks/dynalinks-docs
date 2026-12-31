@@ -98,7 +98,7 @@ List endpoints (`GET /api/v1/links`, `GET /api/v1/ios_apps`, `GET /api/v1/androi
 | Parameter | Default | Description |
 |:----------|:--------|:------------|
 | `page` | `1` | The page number, starting at 1. |
-| `limit` | `20` | How many items to return per page. |
+| `limit` | `20` | How many items to return per page. Values above `100` are capped at `100`. |
 
 Both must be positive whole numbers. `0`, negative values, or text return `400 Bad Request`.
 
